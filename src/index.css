@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@keyframes blob {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+.animate-blob {
+  animation: blob 7s infinite;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
+
+/* Custom form styles */
+input:focus ~ label,
+input:not(:placeholder-shown) ~ label {
+  transform: scale(0.75) translateY(-2rem);
+  background-color: white;
+  padding: 0 0.2rem;
+}
+
+.form-input-group {
+  position: relative;
+}
+
+.form-label {
+  position: absolute;
+  left: 1rem;
+  top: 0.8rem;
+  transition: all 0.2s ease-out;
+  background-color: transparent;
+  pointer-events: none;
+}
+
+/* Custom button hover effect */
+.hover-button-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.hover-button-effect:after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to right, transparent 0%, rgba(255,255,255,0.2) 50%, transparent 100%);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.hover-button-effect:hover:after {
+  transform: translateX(100%);
+}
